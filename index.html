@@ -3,11 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Akash S S C Portfolio</title>
+    <title>Akash Sankareswaran Portfolio</title>
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 </head>
 <body>
@@ -15,7 +14,7 @@
     <nav class="navbar">
         <div class="nav-container">
             <div class="nav-logo">
-                <span>AKASH S S C</span>
+                
             </div>
             <ul class="nav-menu">
                 <li><a href="#home" class="nav-link">Home</a></li>
@@ -47,17 +46,17 @@
         <div class="home-container">
             <div class="home-content">
                 <div class="intro-text">
-                    <h1 class="name">Akash S S C</h1>
+                    <h1 class="name">Akash Sankareswaran</h1>
                     <h2 class="title">Full-Stack Developer in the Making | Passionate Problem Solver</h2>
                     <p class="tagline">Building impactful solutions, one line of code at a time.</p>
                     <div class="cta-buttons">
-                        <button class="cta-btn primary" onclick="scrollToSection('projects')">View Projects</button>
+                        <button class="cta-btn primary" onclick="openResume()">View Resume</button>
                         <button class="cta-btn secondary" onclick="scrollToSection('contact')">Contact Me</button>
                     </div>
                 </div>
                 <div class="avatar-container">
                     <div class="profile-image-container">
-                        <canvas id="avatar-canvas" class="profile-image"></canvas>
+                        <img src="profile.jpg" alt="Akash Sankareswaran" class="profile-image">
                         <div class="profile-glow"></div>
                     </div>
                 </div>
@@ -78,10 +77,8 @@
             <h2 class="section-title">About Me</h2>
             <div class="about-content">
                 <div class="about-text">
-                    <p>Ambitious and highly motivated Electronics and Communication Engineering student with a CGPA of 8.3 at Government College of Engineering, Erode.</p>
-                    <p>Enthusiastic about Full-Stack Development, AI-driven solutions, and scalable web applications.</p>
-                    <p>Adaptive learner who thrives in new environments, startup cultures, and collaborative teams.</p>
-                    <p>Strong foundation in programming and a passion for applying technology to solve real-world challenges.</p>
+                    <p>I am an ambitious and highly organized student with a strong passion for technology, problem-solving, and continuous learning. With a solid foundation in programming languages and web development technologies, I am eager to contribute innovative solutions and deliver meaningful results. My strong communication, adaptability, and teamwork skills empower me to thrive in collaborative environments and take ownership of responsibilities.</p>
+                    <p>Driven by curiosity and a desire to grow, I aim to leverage both my technical expertise and interpersonal strengths to build impactful projects, embrace new challenges, and become a valuable asset to every team I work with. My ultimate goal is to contribute to cutting-edge software development and emerging technologies, while consistently delivering excellence, fostering innovation, and creating measurable value for organizations and users alike.</p>
                 </div>
                 <div class="about-stats">
                     <div class="stat-item">
@@ -286,8 +283,8 @@
                             <span>HTML/CSS</span>
                             <span>Web Development</span>
                         </div>
-                        <div class="project-link">
-                            <a href="https://prok-frontend-06vb.onrender.com" target="_blank">View Live</a>
+                        <div class="project-actions">
+                            <button class="read-more-btn" onclick="showProjectDetails('prok-networking')">Read More</button>
                         </div>
                     </div>
                 </div>
@@ -303,8 +300,8 @@
                             <span>HTML/CSS</span>
                             <span>File Management</span>
                         </div>
-                        <div class="project-link">
-                            <a href="https://dockkyy.onrender.com" target="_blank">View Live</a>
+                        <div class="project-actions">
+                            <button class="read-more-btn" onclick="showProjectDetails('dockkyy')">Read More</button>
                         </div>
                     </div>
                 </div>
@@ -319,6 +316,9 @@
                             <span>JavaScript</span>
                             <span>HTML5</span>
                             <span>CSS3</span>
+                        </div>
+                        <div class="project-actions">
+                            <button class="read-more-btn" onclick="showProjectDetails('blockbuster-game')">Read More</button>
                         </div>
                     </div>
                 </div>
@@ -388,14 +388,14 @@
                     <h4>Two47 Letters Tech Pvt Ltd., Banglore</h4>
                     <div class="exp-dots">&bull;&bull;&bull;</div>
                     <ul>
-                        <li>Learned full-stack development using AI-assisted tools to accelerate development</li>
-                        <li>Built real-world applications and enhanced problem-solving through mentorship</li>
-                        <li>Gained exposure to startup culture – adaptability, fast-paced execution, and ownership mindset</li>
-                        <li>Improved networking and social skills by collaborating with diverse professionals</li>
-                        <li>Explored new technologies, environments, and workflows (Agile, Git branching, CI/CD)</li>
-                        <li>Strengthened time management, debugging skills, and team collaboration</li>
-                        <li>Worked on modern web technologies and cloud deployment strategies</li>
-                        <li>Participated in code reviews and collaborative development practices</li>
+                        <li>Gained hands-on experience utilizing advanced AI tools for full-stack development and streamlining project workflows.</li>
+                        <li>Mastered deployment practices on platforms such as Render, Netlify, and Vercel, enabling seamless real-world application hosting and scaling.</li>
+                        <li>Developed and deployed key projects, including the Prok Networking App and Dockkyy, demonstrating expertise in AI-assisted full-stack development and modern deployment strategies.</li>
+                        <li>Created a prototype e-commerce website using Loveable.dev AI and engineered a blockbuster game leveraging ChatGPT, VS Code, and Microsoft AI, significantly enhancing technical proficiency and creative problem-solving skills.</li>
+                        <li>Immersed in dynamic startup culture, developing adaptability, fast-paced execution mindset, and ownership-driven approach to project delivery.</li>
+                        <li>Enhanced soft skills through cross-functional collaboration, including effective communication, time management, and remote team coordination in a distributed work environment.</li>
+                        <li>Participated in agile development practices, code reviews, and collaborative problem-solving sessions, strengthening debugging skills and team collaboration abilities.</li>
+                        <li>Gained exposure to modern development workflows including Git branching strategies, CI/CD pipelines, and industry-standard coding practices.</li>
                     </ul>
                 </div>
                 </div>
@@ -529,7 +529,16 @@
     <div id="skill-modal" class="modal">
         <div class="modal-content">
             <span class="close">&times;</span>
-            <div id="skill-modal-content"></div>
+            <div id="skill-modal-content" class="skill-modal-content"></div>
+        </div>
+    </div>
+
+
+    <!-- Modal for Project Details -->
+    <div id="project-details-modal" class="modal">
+        <div class="modal-content project-details-content">
+            <span class="close">&times;</span>
+            <div id="project-details-content"></div>
         </div>
     </div>
 

@@ -180,6 +180,8 @@ body {
     perspective: 1000px;
 }
 
+
+
 /* Unity-style floating elements */
 .floating-element {
     position: absolute;
@@ -272,7 +274,7 @@ body {
 }
 
 .name {
-    font-size: 4rem;
+    font-size: 3.5rem;
     font-weight: 700;
     margin-bottom: 1rem;
     opacity: 0;
@@ -283,6 +285,9 @@ body {
     -webkit-text-fill-color: transparent;
     background-clip: text;
     position: relative;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .name::after {
@@ -1084,13 +1089,10 @@ section {
     position: relative;
     cursor: pointer;
     transition: all 0.3s ease;
-    max-height: 150px;
-    overflow: hidden;
     min-height: 120px; /* Increased from 80px */
 }
 
 .timeline-content.expanded {
-    max-height: 1000px;
     animation: expandDetails 0.5s ease-out;
 }
 
@@ -1121,8 +1123,8 @@ section {
 
 .timeline-content ul {
     list-style: none;
-    opacity: 0;
-    transform: translateY(20px);
+    opacity: 1;
+    transform: translateY(0);
     transition: all 0.3s ease;
 }
 
@@ -1405,13 +1407,15 @@ section {
 
 .modal-content {
     background-color: var(--modal-content-bg);
-    margin: 5% auto;
-    padding: 2rem;
-    border-radius: 16px;
-    width: 90%;
-    max-width: 600px;
+    margin: 5vh auto;
+    padding: 1.5rem;
+    border-radius: 12px;
+    width: 85%;
+    max-width: 450px;
     position: relative;
     animation: modalSlideIn 0.3s ease;
+    max-height: 90vh;
+    overflow: hidden;
 }
 
 .close {
@@ -1429,12 +1433,281 @@ section {
     color: var(--text-primary);
 }
 
-/* Animations */
+/* Skill modal specific styling for smaller popups */
+#skill-modal-content h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--accent-color);
+}
+
+#skill-modal-content .skill-info {
+    margin-bottom: 1rem;
+}
+
+#skill-modal-content .skill-level {
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+#skill-modal-content .skill-description h3,
+#skill-modal-content .skill-projects h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+#skill-modal-content .skill-description p {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    margin-bottom: 1rem;
+}
+
+#skill-modal-content .skill-projects ul {
+    font-size: 0.85rem;
+    line-height: 1.3;
+}
+
+#skill-modal-content .skill-projects li {
+    margin-bottom: 0.3rem;
+}
+
+/* Enhanced Animations */
 @keyframes fadeInUp {
     to {
         opacity: 1;
         transform: translateY(0);
     }
+}
+
+@keyframes slideInFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px) scale(0.9);
+        filter: blur(3px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+        filter: blur(0px);
+    }
+}
+
+@keyframes slideInFromRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px) scale(0.9);
+        filter: blur(3px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+        filter: blur(0px);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+        filter: blur(2px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0px);
+    }
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3) translateY(50px);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05) translateY(-10px);
+    }
+    70% {
+        transform: scale(0.9) translateY(0);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Smooth scrolling for the entire page */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Enhanced section transitions */
+section {
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), 
+                transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), 
+                filter 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Parallax effect for background elements */
+.section-parallax {
+    will-change: transform;
+    transform-style: preserve-3d;
+}
+
+/* Enhanced card hover effects */
+.project-card, .certification-card, .achievement-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform, box-shadow;
+}
+
+.project-card:hover, .certification-card:hover, .achievement-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 212, 255, 0.15);
+}
+
+/* Smooth text reveal animations */
+.name, .title, .tagline {
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Enhanced skill bar animations */
+.skill-progress {
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Scroll progress bar styling */
+#scroll-progress {
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Project Details Modal */
+.project-details-content {
+    max-height: 75vh;
+    overflow-y: auto;
+    padding: 2rem;
+    margin: 3vh auto;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    width: 90%;
+    max-width: 800px;
+    border-radius: 12px;
+}
+
+.project-details-content h2 {
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+    font-size: 1.6rem;
+}
+
+.project-details-content h3 {
+    color: var(--text-primary);
+    margin: 1.5rem 0 0.5rem 0;
+    font-size: 1.1rem;
+}
+
+.project-details-content h4 {
+    color: var(--accent-color);
+    margin: 1rem 0 0.5rem 0;
+    font-size: 1rem;
+}
+
+.project-details-content p {
+    margin-bottom: 1rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
+.project-details-content ul {
+    margin: 1rem 0;
+    padding-left: 1.5rem;
+}
+
+.project-details-content li {
+    margin-bottom: 0.4rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.project-details-content .tech-stack {
+    background: var(--bg-secondary);
+    padding: 1rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+    border-left: 4px solid var(--accent-color);
+    border-radius: 8px;
+}
+
+.project-details-content .outcomes {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(0, 153, 204, 0.1));
+    padding: 1rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+    border-left: 4px solid var(--accent-color);
+    border-radius: 8px;
+}
+
+.project-details-content .impact-highlights {
+    background: linear-gradient(135deg, rgba(0, 255, 0, 0.1), rgba(0, 200, 0, 0.1));
+    padding: 1rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+    border-left: 4px solid #00ff00;
+    border-radius: 8px;
+}
+
+.project-details-content .impact-highlights h4 {
+    margin-bottom: 0.8rem;
+    color: var(--text-primary);
+}
+
+.project-details-content .impact-highlights p {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.project-details-content .view-live-btn {
+    display: inline-block;
+    background: var(--accent-color);
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-top: 1rem;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.project-details-content .view-live-btn:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 212, 255, 0.3);
+}
+
+/* Read More Button */
+.read-more-btn {
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 0.5rem;
+}
+
+.read-more-btn:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 212, 255, 0.3);
+}
+
+.project-actions {
+    margin-top: 1rem;
 }
 
 /* Unity-style additional effects */
@@ -1540,7 +1813,10 @@ section {
     }
 
     .name {
-        font-size: 2rem;
+        font-size: 1.8rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
     .title {
@@ -1617,7 +1893,10 @@ section {
     }
 
     .name {
-        font-size: 2rem;
+        font-size: 1.5rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
     .title {
@@ -1638,9 +1917,10 @@ section {
     }
 
     .modal-content {
-        margin: 10% auto;
-        padding: 1.5rem;
-        width: 95%;
+        margin: 15% auto;
+        padding: 1rem;
+        width: 90%;
+        max-width: 350px;
     }
 } 
 
@@ -1799,4 +2079,36 @@ section {
 
 .skill-row .skill-icon {
     margin-right: 2px;
+} 
+
+.skill-modal-content {
+    max-height: 85vh;
+    overflow: hidden;
+    padding: 2rem;
+    font-size: 1rem;
+}
+
+.skill-modal-content h2 {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+}
+
+.skill-modal-content h3 {
+    font-size: 1.3rem;
+    margin: 1.2rem 0 0.6rem 0;
+}
+
+.skill-modal-content p {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+}
+
+.skill-modal-content ul {
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.skill-modal-content li {
+    margin-bottom: 0.5rem;
 } 

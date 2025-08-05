@@ -4,7 +4,6 @@ document.addEventListener('DOMContentLoaded', function() {
     initNavigation();
     initSmoothScrolling();
 
-    init3DAvatar();
     initSkillBars();
     initProjectModals();
     initSkillModals();
@@ -50,15 +49,33 @@ function initNavigation() {
         });
     });
 
-    // Navbar scroll effect
+    // Enhanced navbar scroll effect with smooth transitions
     window.addEventListener('scroll', () => {
         const navbar = document.querySelector('.navbar');
-        if (window.scrollY > 100) {
+        const scrolled = window.scrollY;
+        
+        if (scrolled > 100) {
             navbar.style.background = 'rgba(255, 255, 255, 0.98)';
             navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+            navbar.style.backdropFilter = 'blur(10px)';
         } else {
             navbar.style.background = 'rgba(255, 255, 255, 0.95)';
             navbar.style.boxShadow = 'none';
+            navbar.style.backdropFilter = 'blur(5px)';
+        }
+        
+        // Add scroll-to-top button when scrolled down
+        const scrollTopBtn = document.getElementById('scroll-top-btn');
+        if (scrolled > 500) {
+            if (!scrollTopBtn) {
+                createScrollToTopButton();
+            } else {
+                scrollTopBtn.style.opacity = '1';
+                scrollTopBtn.style.transform = 'translateY(0)';
+            }
+        } else if (scrollTopBtn) {
+            scrollTopBtn.style.opacity = '0';
+            scrollTopBtn.style.transform = 'translateY(20px)';
         }
     });
 }
@@ -92,6 +109,31 @@ function scrollToSection(sectionId) {
             block: 'start'
         });
     }
+}
+
+// Open resume function
+function openResume() {
+    // Check if resume file exists
+    const resumePath = 'Akash Sankareswaran_Resume.pdf';
+    
+    // Try to open the resume in a new tab for preview
+    const link = document.createElement('a');
+    link.href = resumePath;
+    link.target = '_blank';
+    
+    // Check if file exists before opening
+    fetch(resumePath, { method: 'HEAD' })
+        .then(response => {
+            if (response.ok) {
+                link.click();
+            } else {
+                // If file doesn't exist, show an alert
+                alert('Resume file not found. Please ensure "Akash Sankareswaran_Resume.pdf" is in the portfolio directory.');
+            }
+        })
+        .catch(() => {
+            alert('Resume file not found. Please ensure "Akash Sankareswaran_Resume.pdf" is in the portfolio directory.');
+        });
 }
 
 // Initialize skill bar animations
@@ -244,135 +286,14 @@ function initSkillBars() {
             const skillName = item.getAttribute('data-skill');
             showSkillModal(skillName);
         });
+        
+        // Make skills visible by default
+        item.style.opacity = '1';
+        item.style.transform = 'translateY(0)';
+        item.style.filter = 'blur(0px)';
     });
 }
 
-// Project modals
-function initProjectModals() {
-    const projectCards = document.querySelectorAll('.project-card');
-    const modal = document.getElementById('project-modal');
-    const modalContent = document.getElementById('modal-content');
-    const closeBtn = modal.querySelector('.close');
-
-    const projectData = {
-        'prok-networking': {
-            title: 'PROK Networking App',
-            description: 'Professional networking platform for connecting professionals and businesses. Built with modern web technologies and responsive design.',
-            goals: 'Create a platform for professional networking and business connections.',
-            challenges: 'User interface design, responsive layout, user experience.',
-            solutions: 'Implemented modern web design principles and responsive user interface.',
-            technologies: ['JavaScript', 'HTML/CSS', 'Web Development'],
-            features: ['Professional profiles', 'User interface', 'Responsive design', 'Business networking'],
-            link: 'https://prok-frontend-06vb.onrender.com'
-        },
-        'dockkyy': {
-            title: 'User Admin Document Upload & View',
-            description: 'Document management system with user authentication and file handling capabilities.',
-            goals: 'Create a secure document management system for users and administrators.',
-            challenges: 'File upload interface, user permissions, data management.',
-            solutions: 'Implemented user-friendly file handling and role-based access control.',
-            technologies: ['JavaScript', 'HTML/CSS', 'File Management'],
-            features: ['Document upload', 'User management', 'Admin panel', 'Secure storage'],
-            link: 'https://dockkyy.onrender.com'
-        },
-        'blockbuster-game': {
-            title: 'Blockbuster Game Mini Project',
-            description: 'Interactive gaming application with modern UI and engaging gameplay mechanics.',
-            goals: 'Create an entertaining and interactive gaming experience.',
-            challenges: 'Game mechanics, UI/UX design, performance optimization.',
-            solutions: 'Implemented smooth animations and responsive game controls.',
-            technologies: ['JavaScript', 'HTML5', 'CSS3', 'Canvas API'],
-            features: ['Interactive gameplay', 'Modern UI', 'Score tracking', 'Responsive design']
-        },
-        'ai-ethical-simulator': {
-            title: 'AI Ethical Simulator',
-            description: 'Developed an interactive simulator for ethical decision-making with AI-driven scenarios. The system presents users with complex moral dilemmas and uses AI to analyze their decision-making patterns.',
-            goals: 'Create an educational tool for understanding AI ethics and decision-making processes.',
-            challenges: 'Balancing complexity with usability, ensuring realistic scenarios.',
-            solutions: 'Implemented a modular scenario system with adaptive difficulty levels.',
-            technologies: ['Python', 'Flask', 'Frontend UI', 'AI/ML Libraries'],
-            features: ['Interactive scenarios', 'Decision analysis', 'Progress tracking', 'Educational content']
-        },
-        'smart-irrigation': {
-            title: 'Smart Irrigation System',
-            description: 'IoT-powered irrigation automation using soil moisture sensors and microcontrollers. The system automatically controls water flow based on soil conditions and weather data.',
-            goals: 'Reduce water consumption and improve crop yield through automated irrigation.',
-            challenges: 'Sensor calibration, weather integration, power management.',
-            solutions: 'Used machine learning for predictive irrigation scheduling.',
-            technologies: ['Arduino', 'Tinkercad Simulation', 'IoT Sensors', 'C++'],
-            features: ['Automated irrigation', 'Soil monitoring', 'Weather integration', 'Mobile app control']
-        },
-        'smart-home': {
-            title: 'Smart Home Control',
-            description: 'Built a Wi-Fi-enabled automation system for remote appliance control. Users can control home devices through a mobile app or voice commands.',
-            goals: 'Improve home automation and energy efficiency through IoT integration.',
-            challenges: 'Device compatibility, security, network reliability.',
-            solutions: 'Implemented secure API endpoints and device discovery protocols.',
-            technologies: ['NodeMCU', 'IoT Frameworks', 'Wi-Fi Protocols', 'Mobile Development'],
-            features: ['Remote control', 'Voice commands', 'Energy monitoring', 'Security features']
-        }
-    };
-
-    projectCards.forEach(card => {
-        card.addEventListener('click', () => {
-            const projectId = card.getAttribute('data-project');
-            const project = projectData[projectId];
-            
-            if (project) {
-                modalContent.innerHTML = `
-                    <h2>${project.title}</h2>
-                    <p class="project-description">${project.description}</p>
-                    
-                    <div class="project-details">
-                        <div class="detail-section">
-                            <h3>Goals</h3>
-                            <p>${project.goals}</p>
-                        </div>
-                        
-                        <div class="detail-section">
-                            <h3>Challenges Faced</h3>
-                            <p>${project.challenges}</p>
-                        </div>
-                        
-                        <div class="detail-section">
-                            <h3>Solutions Implemented</h3>
-                            <p>${project.solutions}</p>
-                        </div>
-                        
-                        <div class="detail-section">
-                            <h3>Technologies Used</h3>
-                            <div class="tech-tags">
-                                ${project.technologies.map(tech => `<span class="tech-tag">${tech}</span>`).join('')}
-                            </div>
-                        </div>
-                        
-                        <div class="detail-section">
-                            <h3>Key Features</h3>
-                            <ul>
-                                ${project.features.map(feature => `<li>${feature}</li>`).join('')}
-                            </ul>
-                        </div>
-                    </div>
-                `;
-                
-                modal.style.display = 'block';
-                document.body.style.overflow = 'hidden';
-            }
-        });
-    });
-
-    closeBtn.addEventListener('click', () => {
-        modal.style.display = 'none';
-        document.body.style.overflow = 'auto';
-    });
-
-    window.addEventListener('click', (e) => {
-        if (e.target === modal) {
-            modal.style.display = 'none';
-            document.body.style.overflow = 'auto';
-        }
-    });
-}
 
 // Skill modals
 function initSkillModals() {
@@ -453,9 +374,6 @@ function initSkillModals() {
                     <div class="skill-level">
                         <strong>Level:</strong> ${skill.level}
                     </div>
-                    <div class="skill-experience">
-                        <strong>Experience:</strong> ${skill.experience}
-                    </div>
                 </div>
                 
                 <div class="skill-description">
@@ -492,57 +410,386 @@ function initSkillModals() {
     window.showSkillModal = showSkillModal;
 }
 
-// Scroll animations
+// Project data for detailed descriptions
+const projectData = {
+    'prok-networking': {
+        title: 'PROK Networking App',
+        description: 'Professional networking platform for connecting professionals and businesses.',
+        technologies: ['JavaScript', 'HTML/CSS', 'Web Development'],
+        link: 'https://prok-frontend-06vb.onrender.com',
+        detailedDescription: `
+            <h2>Prok Networking</h2>
+            <h3>Overview</h3>
+            <p>Prok Networking is a professional networking platform inspired by LinkedIn, designed to connect users, enable seamless interaction, and provide a secure environment for professional engagement. The project was developed using Cursor AI for AI-assisted coding, ensuring rapid prototyping and clean, maintainable code, and deployed on Render for high availability.</p>
+            
+            <h3>Detailed Features</h3>
+            <h4>User Authentication & Security:</h4>
+            <ul>
+                <li>Implemented secure login and signup functionality with proper input validation.</li>
+                <li>Integrated session management to keep user accounts protected.</li>
+                <li>Ensured encrypted storage of credentials.</li>
+            </ul>
+            
+            <h4>Profile Management:</h4>
+            <ul>
+                <li>Users can create, edit, and update their profiles with details such as name, bio, and skills.</li>
+                <li>Added profile image support for better personalization.</li>
+            </ul>
+            
+            <h4>Networking Features:</h4>
+            <ul>
+                <li>Users can search and connect with other professionals.</li>
+                <li>Enabled real-time posting and feed updates to share professional updates and content.</li>
+            </ul>
+            
+            <h4>Scalable Deployment:</h4>
+            <ul>
+                <li>Hosted the application on Render with optimized server-side configuration.</li>
+                <li>Ensured smooth performance and accessibility.</li>
+            </ul>
+            
+            <div class="tech-stack">
+                <h4>Tech Stack</h4>
+                <p>Cursor AI • Render • Full-Stack Development • Authentication • Database Integration</p>
+            </div>
+            
+            <div class="outcomes">
+                <h4>Outcomes</h4>
+                <ul>
+                    <li>Successfully created a scalable, LinkedIn-style networking platform demonstrating strong full-stack development skills.</li>
+                    <li>Gained hands-on experience in building secure authentication systems, scalable deployment, and AI-assisted feature implementation.</li>
+                </ul>
+            </div>
+            
+            <div class="impact-highlights">
+                <h4>Impact Highlights</h4>
+                <p>🔒 Robust authentication and secure sessions</p>
+                <p>⏱ Rapid development with AI-assisted coding</p>
+                <p>🌐 Scalable cloud deployment for production use</p>
+            </div>
+        `
+    },
+    'dockkyy': {
+        title: 'User Admin Document Upload & View',
+        description: 'Document management system with user authentication and file handling.',
+        technologies: ['JavaScript', 'HTML/CSS', 'File Management'],
+        link: 'https://dockkyy.onrender.com',
+        detailedDescription: `
+            <h2>Dockkyy</h2>
+            <h3>Overview</h3>
+            <p>Dockkyy is a secure document management platform built to store, organize, and retrieve files with proper access control. Designed for administrators to manage documents efficiently, this project emphasizes security, user access control, and a clean, user-friendly interface.</p>
+            
+            <h3>Detailed Features</h3>
+            <h4>File Upload & Storage:</h4>
+            <ul>
+                <li>Enabled secure file uploads with format and size validation.</li>
+                <li>Implemented organized storage for easy retrieval.</li>
+            </ul>
+            
+            <h4>Admin Access Control:</h4>
+            <ul>
+                <li>Developed role-based access permissions ensuring that only authorized admins can manage documents.</li>
+                <li>Created an admin dashboard for quick access and monitoring.</li>
+            </ul>
+            
+            <h4>Document Retrieval & Management:</h4>
+            <ul>
+                <li>Search functionality for locating files quickly.</li>
+                <li>Categorization and tagging for streamlined file organization.</li>
+            </ul>
+            
+            <h4>AI-Assisted Development:</h4>
+            <ul>
+                <li>Leveraged Cursor AI to accelerate development and ensure clean, well-structured code.</li>
+            </ul>
+            
+            <div class="tech-stack">
+                <h4>Tech Stack</h4>
+                <p>Cursor AI • Render • Full-Stack Development • File Management • Role-Based Authentication</p>
+            </div>
+            
+            <div class="outcomes">
+                <h4>Outcomes</h4>
+                <ul>
+                    <li>Delivered a secure and efficient document management platform demonstrating strong backend and access-control implementation skills.</li>
+                    <li>Showcased the ability to build scalable admin tools and integrate secure file-handling mechanisms.</li>
+                </ul>
+            </div>
+            
+            <div class="impact-highlights">
+                <h4>Impact Highlights</h4>
+                <p>🔐 Role-based access for admins</p>
+                <p>⚡ Accelerated development using AI-assisted coding</p>
+                <p>📂 Structured document management and retrieval</p>
+            </div>
+        `
+    },
+    'blockbuster-game': {
+        title: 'Blockbuster Game Mini Project',
+        description: 'Interactive gaming application with modern UI and engaging gameplay.',
+        technologies: ['JavaScript', 'HTML5', 'CSS3'],
+        link: null,
+        detailedDescription: `
+            <h2>Blockbuster Game</h2>
+            <h3>Overview</h3>
+            <p>Blockbuster is a browser-based arcade game inspired by classic brick-breaking games. Built using JavaScript, HTML, and CSS, this project demonstrates strong logic-building, real-time interaction handling, and the integration of AI-assisted coding for rapid feature development.</p>
+            
+            <h3>Detailed Features</h3>
+            <h4>Core Gameplay Mechanics:</h4>
+            <ul>
+                <li>Paddle mechanics for smooth horizontal movement.</li>
+                <li>Ball physics including speed variation and angle-based bouncing.</li>
+                <li>Brick layout generation and real-time collision detection.</li>
+            </ul>
+            
+            <h4>Scoring System & Difficulty:</h4>
+            <ul>
+                <li>Implemented score tracking with point increments for every brick destroyed.</li>
+                <li>Added progressive difficulty scaling with increasing ball speed.</li>
+            </ul>
+            
+            <h4>Game Loop & Controls:</h4>
+            <ul>
+                <li>Built a continuous game loop for rendering and interaction handling.</li>
+                <li>Integrated keyboard input for responsive paddle control.</li>
+            </ul>
+            
+            <h4>AI-Assisted Development:</h4>
+            <ul>
+                <li>Utilized ChatGPT and GitHub Copilot for debugging, optimization, and generating modular, reusable code.</li>
+            </ul>
+            
+            <div class="tech-stack">
+                <h4>Tech Stack</h4>
+                <p>JavaScript • HTML • CSS • VS Code • ChatGPT • GitHub Copilot</p>
+            </div>
+            
+            <div class="outcomes">
+                <h4>Outcomes</h4>
+                <ul>
+                    <li>Successfully developed a fully functional arcade game demonstrating strong programming fundamentals.</li>
+                    <li>Enhanced skills in event-driven programming, collision detection, and modular code structure.</li>
+                </ul>
+            </div>
+            
+            <div class="impact-highlights">
+                <h4>Impact Highlights</h4>
+                <p>🎮 Smooth 60+ FPS gameplay</p>
+                <p>🛠 Built entirely from scratch using JavaScript</p>
+                <p>🚀 AI-assisted debugging and optimization</p>
+            </div>
+        `
+    }
+};
+
+// Function to show project details modal
+function showProjectDetails(projectId) {
+    const modal = document.getElementById('project-details-modal');
+    const contentDiv = document.getElementById('project-details-content');
+    const project = projectData[projectId];
+    
+    if (project) {
+        contentDiv.innerHTML = project.detailedDescription;
+        
+        // Add View Live button if link exists
+        if (project.link) {
+            const viewLiveBtn = document.createElement('a');
+            viewLiveBtn.href = project.link;
+            viewLiveBtn.target = '_blank';
+            viewLiveBtn.className = 'view-live-btn';
+            viewLiveBtn.textContent = 'View Live';
+            contentDiv.appendChild(viewLiveBtn);
+        }
+        
+        modal.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+    }
+}
+
+// Initialize project details modal
+function initProjectDetailsModal() {
+    const modal = document.getElementById('project-details-modal');
+    const closeBtn = modal.querySelector('.close');
+    
+    // Close modal when clicking on X
+    closeBtn.addEventListener('click', () => {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    });
+    
+    // Close modal when clicking outside
+    window.addEventListener('click', (event) => {
+        if (event.target === modal) {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    });
+}
+
+// Make function globally available
+window.showProjectDetails = showProjectDetails;
+
+
+
+// Advanced scroll animations inspired by modern portfolios
 function initScrollAnimations() {
+    // Enhanced observer options for smoother animations
     const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
+        threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1],
+        rootMargin: '0px 0px -100px 0px'
     };
 
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
+                const target = entry.target;
+                const delay = target.dataset.delay || 0;
+                
+                setTimeout(() => {
+                    target.style.opacity = '1';
+                    target.style.transform = 'translateY(0) scale(1)';
+                    target.style.filter = 'blur(0px)';
+                }, delay);
             }
         });
     }, observerOptions);
 
-    // Observe all sections
+    // Parallax effect for sections
+    const parallaxSections = document.querySelectorAll('.section-parallax');
+    window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset;
+        parallaxSections.forEach(section => {
+            const rate = scrolled * -0.5;
+            section.style.transform = `translateY(${rate}px)`;
+        });
+    });
+
+    // Smooth reveal for sections with staggered animations
     const sections = document.querySelectorAll('section');
-    sections.forEach(section => {
+    sections.forEach((section, index) => {
         section.style.opacity = '0';
-        section.style.transform = 'translateY(30px)';
-        section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        section.style.transform = 'translateY(50px) scale(0.95)';
+        section.style.filter = 'blur(5px)';
+        section.style.transition = 'opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), filter 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+        section.dataset.delay = index * 100;
         observer.observe(section);
     });
 
-    // Observe timeline items
+    // Enhanced timeline items with slide-in effect
     const timelineItems = document.querySelectorAll('.timeline-item, .education-item');
     timelineItems.forEach((item, index) => {
         item.style.opacity = '0';
-        item.style.transform = 'translateX(-30px)';
-        item.style.transition = `opacity 0.6s ease ${index * 0.2}s, transform 0.6s ease ${index * 0.2}s`;
+        item.style.transform = 'translateX(-50px) scale(0.9)';
+        item.style.filter = 'blur(3px)';
+        item.style.transition = 'opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), filter 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+        item.dataset.delay = index * 150;
         observer.observe(item);
     });
 
-    // Observe project cards
+    // Project cards with scale and fade effect
     const projectCards = document.querySelectorAll('.project-card');
     projectCards.forEach((card, index) => {
         card.style.opacity = '0';
-        card.style.transform = 'translateY(30px)';
-        card.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+        card.style.transform = 'translateY(40px) scale(0.9)';
+        card.style.filter = 'blur(2px)';
+        card.style.transition = 'opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), filter 0.7s cubic-bezier(0.4, 0, 0.2, 1)';
+        card.dataset.delay = index * 120;
         observer.observe(card);
     });
 
-    // Observe certification and achievement cards
+    // Certification cards with bounce effect
     const cards = document.querySelectorAll('.certification-card, .achievement-card');
     cards.forEach((card, index) => {
         card.style.opacity = '0';
-        card.style.transform = 'translateY(30px)';
-        card.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+        card.style.transform = 'translateY(30px) scale(0.95)';
+        card.style.filter = 'blur(2px)';
+        card.style.transition = 'opacity 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)';
+        card.dataset.delay = index * 100;
         observer.observe(card);
     });
+
+    // Skill items with staggered reveal
+    const skillItems = document.querySelectorAll('.skill-item');
+    skillItems.forEach((item, index) => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(20px) scale(0.9)';
+        item.style.filter = 'blur(1px)';
+        item.style.transition = 'opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1), transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), filter 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
+        item.dataset.delay = index * 80;
+        observer.observe(item);
+    });
+
+    // Smooth scroll progress indicator
+    const progressBar = document.createElement('div');
+    progressBar.id = 'scroll-progress';
+    progressBar.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 0%;
+        height: 3px;
+        background: linear-gradient(90deg, #00d4ff, #0099cc);
+        z-index: 9999;
+        transition: width 0.1s ease;
+    `;
+    document.body.appendChild(progressBar);
+
+    window.addEventListener('scroll', () => {
+        const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+        progressBar.style.width = scrolled + '%';
+    });
+}
+
+
+
+// Create scroll-to-top button
+function createScrollToTopButton() {
+    const scrollTopBtn = document.createElement('button');
+    scrollTopBtn.id = 'scroll-top-btn';
+    scrollTopBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';
+    scrollTopBtn.style.cssText = `
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #00d4ff, #0099cc);
+        border: none;
+        color: white;
+        font-size: 1.2rem;
+        cursor: pointer;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 1000;
+        box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+    `;
+    
+    scrollTopBtn.addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+    
+    scrollTopBtn.addEventListener('mouseenter', () => {
+        scrollTopBtn.style.transform = 'translateY(-3px) scale(1.1)';
+        scrollTopBtn.style.boxShadow = '0 8px 25px rgba(0, 212, 255, 0.4)';
+    });
+    
+    scrollTopBtn.addEventListener('mouseleave', () => {
+        scrollTopBtn.style.transform = 'translateY(0) scale(1)';
+        scrollTopBtn.style.boxShadow = '0 4px 15px rgba(0, 212, 255, 0.3)';
+    });
+    
+    document.body.appendChild(scrollTopBtn);
+    
+    // Animate in
+    setTimeout(() => {
+        scrollTopBtn.style.opacity = '1';
+        scrollTopBtn.style.transform = 'translateY(0)';
+    }, 100);
 }
 
 // Add some additional interactive features
@@ -966,73 +1213,7 @@ function createFloatingObjects() {
     });
 }
 
-// Enhanced scroll animations
-function initScrollAnimations() {
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
 
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                // Add rolling animation for project cards
-                if (entry.target.classList.contains('project-card')) {
-                    gsap.fromTo(entry.target, 
-                        { rotationY: -90, opacity: 0 },
-                        { rotationY: 0, opacity: 1, duration: 1, ease: "power2.out" }
-                    );
-                }
-                
-
-                
-                // Add sliding animation for timeline items
-                if (entry.target.classList.contains('timeline-item')) {
-                    gsap.fromTo(entry.target,
-                        { x: -100, opacity: 0 },
-                        { x: 0, opacity: 1, duration: 1, ease: "power2.out" }
-                    );
-                }
-                
-                // Add enhanced animation for certification cards
-                if (entry.target.classList.contains('certification-card')) {
-                    const certIcon = entry.target.querySelector('i');
-                    
-                    gsap.fromTo(entry.target,
-                        { y: 50, opacity: 0, scale: 0.8 },
-                        { y: 0, opacity: 1, scale: 1, duration: 0.8, ease: "power2.out" }
-                    );
-                    
-                    if (certIcon) {
-                        gsap.fromTo(certIcon,
-                            { scale: 0, rotation: -180 },
-                            { scale: 1, rotation: 0, duration: 0.6, delay: 0.3, ease: "back.out(1.7)" }
-                        );
-                    }
-                }
-                
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-            }
-        });
-    }, observerOptions);
-
-    // Observe all sections
-    const sections = document.querySelectorAll('section');
-    sections.forEach(section => {
-        section.style.opacity = '0';
-        section.style.transform = 'translateY(30px)';
-        section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        observer.observe(section);
-    });
-
-    // Observe individual elements
-    const elements = document.querySelectorAll('.project-card, .skill-item, .timeline-item, .certification-card');
-    elements.forEach((element, index) => {
-        element.style.opacity = '0';
-        observer.observe(element);
-    });
-}
 
 // Initialize certificate handling
 function initCertificateHandling() {
@@ -1866,7 +2047,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initSmoothScrolling();
     init3DProfessionalAvatar(); // Add this line
     initSkillBars();
-    initProjectModals();
     initSkillModals();
+    initProjectDetailsModal();
     initScrollAnimations();
 }); 
