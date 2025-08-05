@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akash S S C Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span>AKASH S S C</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#education" class="nav-link">Education</a></li>
+                <li><a href="#certifications" class="nav-link">Certifications</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div id="nav-indicator-bar"></div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="home-section">
+        <!-- Unity-style floating elements -->
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        
+        <div class="home-container">
+            <div class="home-content">
+                <div class="intro-text">
+                    <h1 class="name">Akash S S C</h1>
+                    <h2 class="title">Full-Stack Developer in the Making | Passionate Problem Solver</h2>
+                    <p class="tagline">Building impactful solutions, one line of code at a time.</p>
+                    <div class="cta-buttons">
+                        <button class="cta-btn primary" onclick="scrollToSection('projects')">View Projects</button>
+                        <button class="cta-btn secondary" onclick="scrollToSection('contact')">Contact Me</button>
+                    </div>
+                </div>
+                <div class="avatar-container">
+                    <div class="profile-image-container">
+                        <canvas id="avatar-canvas" class="profile-image"></canvas>
+                        <div class="profile-glow"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <!-- MetaMask-style parallax layers -->
+        <div class="section-parallax">
+            <div class="parallax-layer"></div>
+            <div class="parallax-layer"></div>
+            <div class="parallax-layer"></div>
+        </div>
+        
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Ambitious and highly motivated Electronics and Communication Engineering student with a CGPA of 8.3 at Government College of Engineering, Erode.</p>
+                    <p>Enthusiastic about Full-Stack Development, AI-driven solutions, and scalable web applications.</p>
+                    <p>Adaptive learner who thrives in new environments, startup cultures, and collaborative teams.</p>
+                    <p>Strong foundation in programming and a passion for applying technology to solve real-world challenges.</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <h3>8.3</h3>
+                        <p>CGPA</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>10+</h3>
+                        <p>Projects</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>2</h3>
+                        <p>Internships</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills-section">
+        <!-- MetaMask-style parallax layers -->
+        <div class="section-parallax">
+            <div class="parallax-layer"></div>
+            <div class="parallax-layer"></div>
+            <div class="parallax-layer"></div>
+        </div>
+        
+        <div class="container">
+            <h2 class="section-title">Skills</h2>
+            <div class="skills-container">
+                <div class="skills-category">
+                    <h3>Core Skills</h3>
+                    <div class="skills-grid">
+                        <div class="skill-item" data-skill="Java">
+                            <div class="skill-row">
+                                <div class="skill-icon">
+                                    <i class="fab fa-java"></i>
+                                </div>
+                                <span class="skill-name">Java</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item" data-skill="Python">
+                            <div class="skill-row">
+                                <div class="skill-icon">
+                                    <i class="fab fa-python"></i>
+                                </div>
+                                <span class="skill-name">Python</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item" data-skill="C">
+                            <div class="skill-row">
+                                <div class="skill-icon">
+                                    <i class="fas fa-code"></i>
+                                </div>
+                                <span class="skill-name">C</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item" data-skill="OOPS">
+                            <div class="skill-row">
+                                <div class="skill-icon">
+                                    <i class="fas fa-cube"></i>
+                                </div>
+                                <span class="skill-name">OOPS</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item" data-skill="DSA">
+                            <div class="skill-row">
+                                <div class="skill-icon">
+                                    <i class="fas fa-sitemap"></i>
+                                </div>
+                                <span class="skill-name">DSA</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 50%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item" data-skill="HTML/CSS">
+                            <div class="skill-row">
+                                <div class="skill-icon">
+                                    <i class="fab fa-html5"></i>
+                                </div>
+                                <span class="skill-name">HTML/CSS</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item" data-skill="JavaScript">
+                            <div class="skill-row">
+                                <div class="skill-icon">
+                                    <i class="fab fa-js-square"></i>
+                                </div>
+                                <span class="skill-name">JavaScript</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 70%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item" data-skill="Linux">
+                            <div class="skill-row">
+                                <div class="skill-icon">
+                                    <i class="fab fa-linux"></i>
+                                </div>
+                                <span class="skill-name">Linux</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item" data-skill="Prompt Engineering">
+                            <div class="skill-row">
+                                <div class="skill-icon">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <span class="skill-name">Prompt Eng.</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item" data-skill="Git">
+                            <div class="skill-row">
+                                <div class="skill-icon">
+                                    <i class="fab fa-github"></i>
+                                </div>
+                                <span class="skill-name">Git</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skills-category">
+                    <h3>Soft Skills</h3>
+                    <div class="soft-skills">
+                        <span class="soft-skill">Leadership</span>
+                        <span class="soft-skill">Problem-Solving</span>
+                        <span class="soft-skill">Quick Learning</span>
+                        <span class="soft-skill">Teamwork</span>
+                        <span class="soft-skill">Adaptability</span>
+                    </div>
+                </div>
+                <div class="skills-category">
+                    <h3>Languages</h3>
+                    <div class="languages">
+                        <span class="language">English
+                            <span class="language-tooltip">Read / Write / Communicate</span>
+                        </span>
+                        <span class="language">Tamil
+                            <span class="language-tooltip">Read / Write / Communicate</span>
+                        </span>
+                        <span class="language">Kannada
+                            <span class="language-tooltip">Communicate</span>
+                        </span>
+                        <span class="language">Telugu
+                            <span class="language-tooltip">Communicate</span>
+                        </span>
+                        <span class="language">Hindi
+                            <span class="language-tooltip">Read / Write</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects-section">
+        <!-- MetaMask-style parallax layers -->
+        <div class="section-parallax">
+            <div class="parallax-layer"></div>
+            <div class="parallax-layer"></div>
+            <div class="parallax-layer"></div>
+        </div>
+        
+        <div class="container">
+            <h2 class="section-title">Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card" data-project="prok-networking">
+                    <div class="project-image">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3>PROK Networking App</h3>
+                        <p>Professional networking platform for connecting professionals and businesses.</p>
+                        <div class="project-tech">
+                            <span>JavaScript</span>
+                            <span>HTML/CSS</span>
+                            <span>Web Development</span>
+                        </div>
+                        <div class="project-link">
+                            <a href="https://prok-frontend-06vb.onrender.com" target="_blank">View Live</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card" data-project="dockkyy">
+                    <div class="project-image">
+                        <i class="fas fa-file-upload"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3>User Admin Document Upload & View</h3>
+                        <p>Document management system with user authentication and file handling.</p>
+                        <div class="project-tech">
+                            <span>JavaScript</span>
+                            <span>HTML/CSS</span>
+                            <span>File Management</span>
+                        </div>
+                        <div class="project-link">
+                            <a href="https://dockkyy.onrender.com" target="_blank">View Live</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card" data-project="blockbuster-game">
+                    <div class="project-image">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3>Blockbuster Game Mini Project</h3>
+                        <p>Interactive gaming application with modern UI and engaging gameplay.</p>
+                        <div class="project-tech">
+                            <span>JavaScript</span>
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="other-projects-toggle">
+                <button class="toggle-btn" onclick="toggleOtherProjects()">
+                    <span>View Other Projects</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+            <div class="projects-grid other-projects-content" style="display: none;">
+                <div class="project-card" data-project="ai-ethical-simulator">
+                    <div class="project-image">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3>AI Ethical Simulator</h3>
+                        <p>Interactive simulator for ethical decision-making with AI-driven scenarios.</p>
+                        <div class="project-tech">
+                            <span>Python</span>
+                            <span>Flask</span>
+                            <span>Frontend UI</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card" data-project="smart-irrigation">
+                    <div class="project-image">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3>Smart Irrigation System</h3>
+                        <p>IoT-powered irrigation automation using soil moisture sensors and microcontrollers.</p>
+                        <div class="project-tech">
+                            <span>Arduino</span>
+                            <span>Tinkercad</span>
+                            <span>IoT</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card" data-project="smart-home">
+                    <div class="project-image">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3>Smart Home Control</h3>
+                        <p>Wi-Fi-enabled automation system for remote appliance control.</p>
+                        <div class="project-tech">
+                            <span>NodeMCU</span>
+                            <span>IoT</span>
+                            <span>Wi-Fi</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="experience-section">
+        <div class="container">
+            <h2 class="section-title">Experience</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                                    <div class="timeline-content">
+                    <h3>Full-Stack Development Intern</h3>
+                    <h4>Two47 Letters Tech Pvt Ltd., Banglore</h4>
+                    <div class="exp-dots">&bull;&bull;&bull;</div>
+                    <ul>
+                        <li>Learned full-stack development using AI-assisted tools to accelerate development</li>
+                        <li>Built real-world applications and enhanced problem-solving through mentorship</li>
+                        <li>Gained exposure to startup culture – adaptability, fast-paced execution, and ownership mindset</li>
+                        <li>Improved networking and social skills by collaborating with diverse professionals</li>
+                        <li>Explored new technologies, environments, and workflows (Agile, Git branching, CI/CD)</li>
+                        <li>Strengthened time management, debugging skills, and team collaboration</li>
+                        <li>Worked on modern web technologies and cloud deployment strategies</li>
+                        <li>Participated in code reviews and collaborative development practices</li>
+                    </ul>
+                </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                                    <div class="timeline-content">
+                    <h3>Intern</h3>
+                    <h4>PRICOL Limited, Coimbatore (15 Days)</h4>
+                    <div class="exp-dots">&bull;&bull;&bull;</div>
+                    <ul>
+                        <li>Worked on design and testing of automotive speedometers and sensor systems</li>
+                        <li>Hands-on experience with industrial tools, quality control processes, and real-time monitoring</li>
+                        <li>Developed a strong understanding of hardware-software integration in automotive applications</li>
+                        <li>Gained exposure to industrial environment and manufacturing processes</li>
+                        <li>Learned about corporate management structures and organizational hierarchies</li>
+                        <li>Observed assembly line operations and production workflow optimization</li>
+                        <li>Understood quality assurance protocols and industry standards</li>
+                        <li>Experienced cross-functional team collaboration in manufacturing setting</li>
+                        <li>Learned about supply chain management and inventory control systems</li>
+                    </ul>
+                </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="education-section">
+        <div class="container">
+            <h2 class="section-title">Education</h2>
+            <div class="education-timeline">
+                <div class="education-item">
+                    <div class="education-year">2022-2026</div>
+                    <div class="education-content">
+                        <h3>B.E. Electronics and Communication Engineering</h3>
+                        <h4>Government College of Engineering, Erode</h4>
+                        <p>CGPA: 8.3</p>
+                    </div>
+                </div>
+                <div class="education-item">
+                    <div class="education-year">2021-2022</div>
+                    <div class="education-content">
+                        <h3>Higher Secondary Education</h3>
+                        <h4>Immaculate Heart of Mary Matric. Hr. Sec. School</h4>
+                        <p>Percentage: 96%</p>
+                    </div>
+                </div>
+                <div class="education-item">
+                    <div class="education-year">2019-2020</div>
+                    <div class="education-content">
+                        <h3>High School Education</h3>
+                        <h4>Immaculate Heart of Mary Matric. Hr. Sec. School</h4>
+                        <p>Percentage: 92%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="certifications-section">
+        <div class="container">
+            <h2 class="section-title">Certifications</h2>
+            <div class="certifications-grid">
+                <div class="certification-card" data-cert="python" data-id="3773337">
+                    <i class="fas fa-certificate"></i>
+                    <h3>Programming with Python 3.X</h3>
+                    <p>Simplilearn</p>
+                    <span class="cert-id">ID: 3773337</span>
+                </div>
+                <div class="certification-card" data-cert="c" data-id="1256-46217916">
+                    <i class="fas fa-certificate"></i>
+                    <h3>Diploma in C Programming</h3>
+                    <p>Alison</p>
+                    <span class="cert-id">ID: 1256-46217916</span>
+                </div>
+                <div class="certification-card" data-cert="web" data-link="https://freecodecamp.org/certification/AkashSSC/responsive-web-design">
+                    <i class="fas fa-certificate"></i>
+                    <h3>Responsive Web Design</h3>
+                    <p>freeCodeCamp</p>
+                    <span class="cert-link">View Certificate</span>
+                </div>
+                <div class="certification-card" data-cert="prompt" data-link="https://courses.cognitiveclass.ai/certificates/1de38a02f330458db4d06be48acdd9ad">
+                    <i class="fas fa-certificate"></i>
+                    <h3>Prompt Engineering for Everyone</h3>
+                    <p>IBMSkillsNetwork</p>
+                    <span class="cert-link">View Certificate</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Contact</h2>
+            <div class="contact-content">
+                <div class="contact-links">
+                    <a href="tel:+918610277390" class="contact-link">
+                        <i class="fas fa-phone"></i>
+                        <span>+91 8610277390</span>
+                    </a>
+                    <a href="mailto:akashsankareswaran@gmail.com" class="contact-link">
+                        <i class="fas fa-envelope"></i>
+                        <span>akashsankareswaran@gmail.com</span>
+                    </a>
+                    <a href="https://github.com/akashssc" target="_blank" class="contact-link">
+                        <i class="fab fa-github"></i>
+                        <span>github.com/akashssc</span>
+                    </a>
+                    <a href="https://linkedin.com/in/akashssc" target="_blank" class="contact-link">
+                        <i class="fab fa-linkedin"></i>
+                        <span>linkedin.com/in/akashssc</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for Project Details -->
+    <div id="project-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <!-- Modal for Skill Details -->
+    <div id="skill-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="skill-modal-content"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
